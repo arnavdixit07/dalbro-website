@@ -8,3 +8,5 @@ var s=document.querySelectorAll('.slide'),d=document.querySelectorAll('.dots but
 function show(i){n=i%s.length;s.forEach((e,k)=>e.classList.toggle('on',k===n));d.forEach((e,k)=>k===n?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'))}
 function play(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>show(n+1),6000)}
 d.forEach((e,k)=>e.onclick=()=>{show(k);play()});show(0);play();
+
+document.querySelectorAll('form.wa').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();var m='Hello Dalbro, I would like a quote.';new FormData(f).forEach((v,k)=>m+=' '+k+': '+v+'.');open('https://wa.me/918306332905?text='+encodeURIComponent(m),'_blank','noopener')}));
